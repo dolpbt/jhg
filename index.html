@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoYLY - Файлообменник</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="tg-banner">
+        <a href="https://t.me/your_channel" target="_blank">
+            <i class="fab fa-telegram"></i>
+            Подписывайтесь на наш Telegram канал
+        </a>
+    </div>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <div class="cookie-icon">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div class="cookie-text">
+                <h3>Мы используем cookies</h3>
+                <p>Этот сайт использует cookies для улучшения пользовательского опыта.</p>
+            </div>
+            <div class="cookie-actions">
+                <button class="cookie-btn reject" onclick="rejectCookies()">
+                    Отклонить
+                </button>
+                <button class="cookie-btn accept" onclick="acceptCookies()">
+                    Принять
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>RoYLY</span>
+            </div>
+            <div class="header-controls">
+                <button class="history-toggle-btn" onclick="toggleHistory()">
+                    <i class="fas fa-history"></i>
+                    <span>История</span>
+                </button>
+                <button class="theme-toggle-btn" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <h1>Быстрый файлообменник</h1>
+                <p>Загружайте и делитесь файлами мгновенно</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Перетащите файлы сюда или нажмите для выбора</h3>
+                    <p>Максимальный размер файла: 1 ГБ</p>
+                    <input type="file" id="fileInput" multiple hidden>
+                    <button class="select-btn" onclick="document.getElementById('fileInput').click()">
+                        Выбрать файлы
+                    </button>
+                </div>
+
+                <div class="upload-options">
+                    <h4>Настройки загрузки:</h4>
+                    <div class="options-grid">
+                        <label class="option">
+                            <input type="radio" name="duration" value="forever" checked>
+                            <span class="checkmark"></span>
+                            <div class="option-info">
+                                <strong>Навсегда</strong>
+                                <small>Файл будет доступен всегда</small>
+                            </div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="duration" value="month">
+                            <span class="checkmark"></span>
+                            <div class="option-info">
+                                <strong>1 месяц</strong>
+                                <small>Автоудаление через 30 дней</small>
+                            </div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="duration" value="once">
+                            <span class="checkmark"></span>
+                            <div class="option-info">
+                                <strong>Одноразово</strong>
+                                <small>Удаляется после скачивания</small>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="advanced-options">
+                        <div class="option-row">
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="passwordProtect">
+                                <span class="checkbox-mark"></span>
+                                <span>Защитить паролем</span>
+                            </label>
+                            <input type="password" id="filePassword" placeholder="Введите пароль" style="display: none;">
+                        </div>
+                        
+                        <div class="option-row">
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="downloadLimit">
+                                <span class="checkbox-mark"></span>
+                                <span>Ограничить скачивания</span>
+                            </label>
+                            <select id="downloadCount" style="display: none;">
+                                <option value="1">1 раз</option>
+                                <option value="5">5 раз</option>
+                                <option value="10">10 раз</option>
+                                <option value="50">50 раз</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="upload-progress" id="uploadProgress" style="display: none;">
+            <div class="container">
+                <div class="progress-card">
+                    <h3>Загрузка файлов</h3>
+                    <div class="file-list" id="fileList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-result" id="uploadResult" style="display: none;">
+            <div class="container">
+                <div class="result-card">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Файлы успешно загружены!</h3>
+                    <div class="links-container" id="linksContainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <section class="file-history" id="fileHistory" style="display: none;">
+            <div class="container">
+                <div class="history-header">
+                    <h2>История загрузок</h2>
+                    <div class="history-controls">
+                        <button class="clear-history-btn" onclick="clearHistory()">
+                            <i class="fas fa-trash"></i> Очистить историю
+                        </button>
+                        <button class="toggle-history-btn" onclick="toggleHistory()">
+                            <i class="fas fa-eye-slash"></i> Скрыть
+                        </button>
+                    </div>
+                </div>
+                <div class="history-list" id="historyList"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 RoYLY. Файлообменник.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

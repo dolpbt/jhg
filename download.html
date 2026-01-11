@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скачать файл - RoYLY</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="tg-banner">
+        <a href="https://t.me/your_channel" target="_blank">
+            <i class="fab fa-telegram"></i>
+            Подписывайтесь на наш Telegram канал
+        </a>
+    </div>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <div class="cookie-icon">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div class="cookie-text">
+                <h3>Мы используем cookies файлы</h3>
+                <p>Этот сайт использует cookies для улучшения пользовательского опыта и аналитики.</p>
+            </div>
+            <div class="cookie-actions">
+                <button class="cookie-btn reject" onclick="rejectCookies()">
+                    Отклонить
+                </button>
+                <button class="cookie-btn accept-necessary" onclick="acceptNecessaryCookies()">
+                    Только необходимые
+                </button>
+                <button class="cookie-btn accept-all" onclick="acceptAllCookies()">
+                    Принять все
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>RoYLY</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="download-section">
+            <div class="container">
+                <div class="download-card">
+                    <div class="file-preview">
+                        <div class="file-icon-large">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="file-details">
+                            <h2 class="file-name" id="fileName">example_document.pdf</h2>
+                            <div class="file-meta">
+                                <span class="file-size" id="fileSize">2.5 МБ</span>
+                                <span class="file-type" id="fileType">PDF документ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="file-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="downloadCount">1,247</div>
+                                <div class="stat-label">Скачиваний</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="uploadDate">15.01.2026</div>
+                                <div class="stat-label">Дата загрузки</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="expiryDate">Навсегда</div>
+                                <div class="stat-label">Доступен</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="download-actions">
+                        <div class="password-section" id="passwordSection" style="display: none;">
+                            <h4>Файл защищен паролем</h4>
+                            <div class="password-input-group">
+                                <input type="password" id="downloadPassword" placeholder="Введите пароль">
+                                <button class="verify-password-btn" onclick="verifyPassword()">
+                                    <i class="fas fa-unlock"></i> Проверить
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button class="download-btn" id="downloadBtn">
+                            <i class="fas fa-download"></i>
+                            Скачать файл
+                        </button>
+                        <div class="download-info">
+                            <p><i class="fas fa-shield-alt"></i> Файл проверен на вирусы</p>
+                            <p><i class="fas fa-rocket"></i> Скорость скачивания до 9.1 МБ/с</p>
+                        </div>
+                    </div>
+
+                    <div class="download-progress" id="downloadProgress" style="display: none;">
+                        <h3>Скачивание файла...</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span id="progressPercent">0%</span>
+                                <span id="downloadSpeed">0 МБ/с</span>
+                            </div>
+                        </div>
+                        <div class="download-eta">
+                            Осталось: <span id="timeRemaining">--:--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="additional-info">
+                    <div class="info-card">
+                        <h3>О файле</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Размер:</strong>
+                                <span id="fileSizeDetail">2.5 МБ</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Тип:</strong>
+                                <span id="fileTypeDetail">application/pdf</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>MD5:</strong>
+                                <span id="fileMD5">a1b2c3d4e5f6...</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Загружен:</strong>
+                                <span id="uploadDateTime">15.01.2026 в 14:30</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Безопасность</h3>
+                        <div class="security-checks">
+                            <div class="check-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Проверен антивирусом</span>
+                            </div>
+                            <div class="check-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Безопасное соединение</span>
+                            </div>
+                            <div class="check-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Оригинальный файл</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="share-section">
+                    <h3>Поделиться файлом</h3>
+                    <div class="share-options">
+                        <button class="share-btn" onclick="copyCurrentLink()">
+                            <i class="fas fa-link"></i>
+                            Копировать ссылку
+                        </button>
+                        <button class="share-btn" onclick="shareToTelegram()">
+                            <i class="fab fa-telegram"></i>
+                            Telegram
+                        </button>
+                        <button class="share-btn" onclick="shareToVK()">
+                            <i class="fab fa-vk"></i>
+                            ВКонтакте
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 RoYLY. Файлообменник.</p>
+        </div>
+    </footer>
+
+    <script src="download.js"></script>
+</body>
+</html>
